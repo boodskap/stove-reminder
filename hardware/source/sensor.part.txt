@@ -1,0 +1,16 @@
+partdown 3
+part "Heat sensor board" {
+  bought
+  designation "AMG8833 board (8 x 8 heat picture), 3 to 5 V, I2C, no header pins fitted"
+  mass 3 g
+  color "#5b3b7a"
+  // rough: outline only, sellers' boards differ. There is room for one of up to 26 x 26 mm.
+  param x = 26 mm in 14..26 mm "Board length"
+  param y = 26 mm in 10..26 mm "Board width"
+  // Drawn with the lens at the bottom, because the chip lies against the lid
+  sketch chip_plan on xy { chip = rect(11.6 mm, 8 mm) }
+  chip = extrude(chip_plan, 4.3 mm)
+  sketch board_plan on xy(4.3 mm) { board = rect(x, y, corner: 1 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  frame lens = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

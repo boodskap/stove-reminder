@@ -1,0 +1,40 @@
+partdown 3
+part "Lid" {
+  use case = part("case.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "ASA"
+  // rough: the sensor chip's usual size. Measure yours, with a caliper that does not touch the lens.
+  param chip_l = 11.6 mm in 8..16 mm "Heat sensor chip length"
+  param chip_w = 8 mm in 6..12 mm "Heat sensor chip width"
+  param button_d = 7.2 mm in 6..13 mm "Hole for the push button"
+  let room = case.room
+  let width = room + 2.6 mm
+  let eye = [-8 mm, 62 mm]
+  // Covers the electronics bay, level with the pack's face
+  sketch plan on xy(21.6 mm) { outline = rect(82.8 mm, width, center: [0, 40.6 mm + width / 2]) }
+  plate = extrude(plan, 2 mm)
+  far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
+  soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)
+  // Collar that holds the heat sensor's chip against the lid, straight behind the window
+  sketch collar_plan on xy(18.6 mm) { collar = rect(chip_l + 4 mm, chip_w + 4 mm, center: eye, corner: 1 mm) }
+  collar = extrude(collar_plan, 3 mm)
+  sketch pocket_plan on xy(18.6 mm) { pocket = rect(chip_l + 0.6 mm, chip_w + 0.6 mm, center: eye) }
+  pocket = cut(pocket_plan, depth: 3 mm, from: -3 mm)
+  // Window that widens outward, so that its edge stays out of the sensor's 60 degree view
+  window = hole(plate.top, at: eye, d: 7 mm, countersink_d: 10 mm)
+  // Push button: "I am here, start the time again"
+  button_hole = hole(plate.top, at: [-28 mm, 66 mm], d: button_d)
+  screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
+  // Slots that let the buzzer be heard
+  sketch sound_plan on plate.top { slots = repeat(rect(1.6 mm, 8 mm, corner: 0.7 mm), at: [[-30 mm, 48.5 mm], [-27 mm, 48.5 mm], [-24 mm, 48.5 mm], [-21 mm, 48.5 mm], [-18 mm, 48.5 mm]]) }
+  sound_slots = cut(sound_plan)
+  // A flame, so that everybody knows what this box is about
+  sketch flame_plan on plate.top { flame = spline([[21 mm, 49 mm], [28 mm, 54 mm], [27.5 mm, 61 mm], [22.5 mm, 70.5 mm], [20.5 mm, 63.5 mm], [17.5 mm, 63 mm], [14 mm, 55 mm]]) }
+  flame = cut(flame_plan, depth: 0.6 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame chip_seat = place(origin: [-8 mm, 62 mm, 21.6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame button_seat = place(origin: [-28 mm, 66 mm, 23.6 mm], z: [0, 0, 1])
+  frame print_bed = place(plate.top, at: [0, 60 mm])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Push button" {
+  bought
+  designation "Panel push button, 7 mm hole, closes while pressed (PBS-110 type)"
+  mass 3 g
+  color "#c8402f"
+  // rough: usual size of these buttons. Measure yours: 17 mm behind the lid is the most that fits.
+  param deep = 15 mm in 8..17 mm "Depth behind the lid's outside"
+  sketch cap_plan on xy { rim = circle(d: 10 mm) }
+  rim = extrude(cap_plan, 1.6 mm)
+  sketch knob_plan on rim.top { knob = circle(d: 5.4 mm) }
+  knob = extrude(knob_plan, 3 mm)
+  sketch body_plan on rim.bottom { body = circle(d: 6.8 mm) }
+  body = extrude(body_plan, deep)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
