@@ -11,7 +11,8 @@
   "charger": "pcb",
   "buzzer": "black",
   "sensor": "pcb",
-  "button": "red"
+  "button": "red",
+  "lock": "teal"
  },
  "cutaway": {
   "cut": [
@@ -212,6 +213,11 @@
    "tile_8": [
     "Side wall or cupboard",
     "1.2 to 2 m from the flame",
+    "r"
+   ],
+   "lock": [
+    "Turning bar",
+    "keeps the pack in",
     "r"
    ]
   }

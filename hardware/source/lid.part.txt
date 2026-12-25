@@ -28,11 +28,13 @@ part "Lid" {
   button_hole = hole(plate.top, at: [-28 mm, 66 mm], d: button_d)
   screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
   // Slots that let the buzzer be heard
-  sketch sound_plan on plate.top { slots = repeat(rect(1.6 mm, 8 mm, corner: 0.7 mm), at: [[-30 mm, 48.5 mm], [-27 mm, 48.5 mm], [-24 mm, 48.5 mm], [-21 mm, 48.5 mm], [-18 mm, 48.5 mm]]) }
+  sketch sound_plan on plate.top { slots = repeat(rect(1.6 mm, 8 mm, corner: 0.7 mm), at: [[-33 mm, 51 mm], [-30 mm, 51 mm], [-27 mm, 51 mm], [-24 mm, 51 mm], [-21 mm, 51 mm]]) }
   sound_slots = cut(sound_plan)
   // A flame, so that everybody knows what this box is about
-  sketch flame_plan on plate.top { flame = spline([[21 mm, 49 mm], [28 mm, 54 mm], [27.5 mm, 61 mm], [22.5 mm, 70.5 mm], [20.5 mm, 63.5 mm], [17.5 mm, 63 mm], [14 mm, 55 mm]]) }
+  sketch flame_plan on plate.top { flame = spline([[25 mm, 49 mm], [32 mm, 54 mm], [31.5 mm, 61 mm], [26.5 mm, 70.5 mm], [24.5 mm, 63.5 mm], [21.5 mm, 63 mm], [18 mm, 55 mm]]) }
   flame = cut(flame_plan, depth: 0.6 mm)
+  // The screw of the pack's lock goes through here into the case
+  lock_hole = hole(plate.top, at: [[11 mm, 45.8 mm]], d: 3.3 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame chip_seat = place(origin: [-8 mm, 62 mm, 21.6 mm], z: [0, 0, -1], x: [1, 0, 0])
   frame button_seat = place(origin: [-28 mm, 66 mm, 23.6 mm], z: [0, 0, 1])

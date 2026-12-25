@@ -1,0 +1,86 @@
+{
+ "title": "Mount pushed aside",
+ "format": "5.158",
+ "target": 2,
+ "body": "tilt",
+ "inputs": [
+  "tilt.tilt"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1c7lino2166136261;axis=z;parts=1q0u4,1,1 3iv3f,1,1 3pyn6,1,1 4w1e5,1,0 bpv4o,1,1 gp3ep,1,0 i603r,1,1 nk2mj,1,1 rvjac,1,1 yk7b0,1,0 yud2a,1,0;1q0u4:contact=-41,41,-41,41 0,72,0,72 0,40.2,13.3,40.2;3iv3f:contact=-41,41,-39,39 0,72,0,33.7 0,40.2,21.7,39.1;3pyn6:contact=-41,41,-32,0 0,72,34.1,50.1 0,40.2,32.6,40.2;bpv4o:contact=-41,41,-17.4,32.6 0,72,0,30.9 0,40.2,24.5,40.2;i603r:contact=-41,41,10.5,31.5 0,72,41.1,67.8 0,40.2,33.5,40.2;nk2mj:contact=-41,41,-41,41 0,72,0,33.2 0,40.2,23.2,40.2;rvjac:contact=-41,41,-36.6,-19.4 0,72,0,23.1 0,40.2,29.5,40.2;tilt.tilt @ tilt.tilt:deg1:20 @ tilt.tilt=20;#=11755pt",
+  "strength": "formed=",
+  "answer": "source=d1c7lino2166136261;axis=z;solid=813389966;strength=2308381020;up=[0,-0.342,0.94];asked=1387150238;seconds=36",
+  "edges": "1dnzmni=x -24~-16 -38~38 median min0:-22.25 max:38,y 46~54 21.92~69 median min0:47.75 max:69|wall_screws hole [0,0,1] from [-22.25,47.75,0] to [-17.75,52.25,5] 0t7z-eikz-314-jsxr-logm-@0jqb;1wdhc4=x 16~24 -38~38 median min0:17.75 max:38,y 46~54 21.92~69 median min0:47.75 max:69|wall_screws hole [0,0,1] from [17.75,47.75,0] to [22.25,52.25,5] 0t7z-htq9-314-ci8f-dmz0-@ep7g;nmwj5n=x -25~-17 -38~38 median min0:-23.25 max:38,y 6.5~14.5 3~18.92 median min0:8.25 max:18.92|wall_screws hole [0,0,1] from [-23.25,8.25,0] to [-18.75,12.75,5] 0t7z-lbb2-314-dmz0-ci8f-@gi29;3s537b=x 6~14 -38~38 median min0:7.75 max:38,y 6.5~14.5 3~18.92 median min0:8.25 max:18.92|wall_screws hole [0,0,1] from [7.75,8.25,0] to [12.25,12.75,5] 0t7z-em1k-314-jsxr-logm-@8xi2;ttphgq=x 0~0 -37.2~37.2 median max0:1.32 max1:-3.35,y 28.06~28.06 16.87~63.53 near min:16.87 max:63.53,z 49.75~49.75 9.8~35.75 near max:35.75 max:35.75|posts convex [0,0,1] from [-11.32,21.92,5] to [1.32,26.92,23.8] 0t7z-kr0e-133-qww4-58qi-@owhl|pilots hole [0,0.34,-0.94] from [-6.65,16.87,9.8] to [-3.35,23.73,21.27] 0t7z-m3x4-145-05l8-@6dmy"
+ },
+ "partBox": [
+  [-41,0,0],
+  [41,72,40.21]
+ ],
+ "partUp": [0,-0.342,0.94],
+ "down": [0,-1,0],
+ "loadDuration": 0,
+ "temperature": "50 °C",
+ "clamps": [
+  {
+   "name": "Wall screw 1",
+   "faces": [
+    "hollow flat [0,0,1] from [-38,21.92,5] to [38,69,5] 0t7z-o4ff-91-s8b2-@aerq"
+   ],
+   "between": {
+    "x": ["-24 mm","-16 mm"],
+    "y": ["46 mm","54 mm"]
+   }
+  },
+  {
+   "name": "Wall screw 2",
+   "faces": [
+    "hollow flat [0,0,1] from [-38,21.92,5] to [38,69,5] 0t7z-o4ff-91-s8b2-@aerq"
+   ],
+   "between": {
+    "x": ["16 mm","24 mm"],
+    "y": ["46 mm","54 mm"]
+   }
+  },
+  {
+   "name": "Wall screw 3",
+   "faces": [
+    "hollow flat [0,0,1] from [-38,3,5] to [38,18.92,5] 0t7z-m3x4-90-17um-@aerq"
+   ],
+   "between": {
+    "x": ["-25 mm","-17 mm"],
+    "y": ["6.5 mm","14.5 mm"]
+   }
+  },
+  {
+   "name": "Wall screw 4",
+   "faces": [
+    "hollow flat [0,0,1] from [-38,3,5] to [38,18.92,5] 0t7z-m3x4-90-17um-@aerq"
+   ],
+   "between": {
+    "x": ["6 mm","14 mm"],
+    "y": ["6.5 mm","14.5 mm"]
+   }
+  },
+  {
+   "name": "Wall behind",
+   "faces": [
+    "block flat [0,0,-1] from [-41,0,0] to [41,72,0] 0t7z-lpm3-99-@lbxk"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "On the case",
+   "faces": [
+    "pilots hole [0,0.34,-0.94] from [-6.65,16.87,9.8] to [-3.35,23.73,21.27] 0t7z-m3x4-145-05l8-@6dmy",
+    "pilots hole [0,0.34,-0.94] from [25.35,16.87,9.8] to [28.65,23.73,21.27] 0t7z-s0yb-145-d4xx-@99ep",
+    "end_pilots hole [0,0.34,-0.94] from [-37.2,57.13,24.46] to [-34.4,63.53,35.75] 0t7z-m3x4-134-uzcx-@jy5c",
+    "end_pilots hole [0,0.34,-0.94] from [34.4,57.13,24.46] to [37.2,63.53,35.75] 0t7z-s0yb-134-vu7q-@t4fr"
+   ],
+   "through": [0,"28.06 mm","49.75 mm"],
+   "force": ["50 N",0,0]
+  }
+ ]
+}

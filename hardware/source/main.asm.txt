@@ -11,8 +11,10 @@ assembly "Stove reminder" {
   use sensor = part("sensor.part")
   use button = part("button.part")
   use tilt = part("tilt.part")
+  use lock = part("lock.part")
   param lift = 0 deg in 0..60 deg "Tip the pack out"
   param slide = 0 mm in 0..60 mm "Then slide it off the hinge"
+  param turn = 0 deg in 0..90 deg "Turn the pack's lock aside"
   // Behind the case. It is meant to be the only part that touches the wall
   joint tilt_on = fixed(case.back, tilt.seat)
   joint lid_on = fixed(case.home, lid.home, same_way: true)
@@ -25,9 +27,12 @@ assembly "Stove reminder" {
   // The two radio boards stand on the floor of the bay
   frame radio_at = place(origin: [21 mm, 62 mm, 2.2 mm], z: [0, 0, 1])
   joint radio_in = fixed(radio_at, radio.foot)
-  // The buzzer board lies under the slots in the lid
-  frame buzzer_at = place(origin: [-16 mm, 48.5 mm, 2.2 mm], z: [0, 0, 1], x: [0, 1, 0])
+  // The buzzer board lies under the slots in the lid, on the posts for the circuit board
+  frame buzzer_at = place(origin: [-16 mm, 48.5 mm, 4.5 mm], z: [0, 0, 1], x: [0, 1, 0])
   joint buzzer_in = fixed(buzzer_at, buzzer.foot)
   joint sensor_in = fixed(lid.chip_seat, sensor.lens, same_way: true)
+  // The bar turns away from the heat sensor's window and the button
+  frame lock_at = place(origin: [11 mm, 45.8 mm, 23.6 mm], z: [0, 0, 1], x: [cos(turn), sin(turn), 0])
+  joint lock_on = fixed(lock_at, lock.seat, same_way: true)
   joint button_in = fixed(lid.button_seat, button.foot, same_way: true)
 }

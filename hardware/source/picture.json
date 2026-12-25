@@ -10,10 +10,12 @@
   "charger": "pcb",
   "buzzer": "black",
   "sensor": "pcb",
-  "button": "red"
+  "button": "red",
+  "lock": "teal"
  },
  "exploded": {
   "rows": [
+   "lock",
    [
     "lid",
     "pack"
@@ -33,6 +35,10 @@
    "tilt"
   ],
   "labels": {
+   "lock": [
+    "Turning bar",
+    "printed, holds the pack"
+   ],
    "lid": [
     "Lid",
     "printed"

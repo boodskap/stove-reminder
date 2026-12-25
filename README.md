@@ -2,11 +2,11 @@
 
 A small battery box that looks at your stove from a distance and beeps when the stove has been hot for a long time and nobody has pressed its button. You can print and build it yourself.
 
-| Closed, on its tilted mount | Battery pack tipped out to charge |
+| Closed, on its tilted mount | Bar turned aside, battery pack tipped out to charge |
 |---|---|
-| ![The closed unit with its window, red button and beeper slots](docs/images/closed.png) | ![The battery pack tipped out of the case](docs/images/pack_out.png) |
+| ![The closed unit with its window, red button, beeper slots and the bar that holds the battery pack](docs/images/closed.png) | ![The bar turned aside and the battery pack tipped out of the case](docs/images/pack_out.png) |
 
-The case is 83 × 81 × 24 mm. The mount behind it is 72 mm long and up to 40 mm deep.
+The case is 86 × 81 × 24 mm, and a turning bar on its front holds the battery pack in. The mount behind it is 82 × 81 mm and up to 38 mm deep.
 
 > [!WARNING]
 > **It only reminds. It cannot turn the stove off.** This is an uncertified proof of concept, and it must not replace a smoke alarm, a gas alarm or somebody watching the stove.
@@ -74,7 +74,7 @@ As a second check, the unit reports `sensor_fault` and beeps five times an hour 
 
 ## Parts and cost
 
-About **₹4,750** before delivery. Half of it is the heat sensor. Prices were on Indian shops' pages or in search results in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
+About **₹4,800** before delivery. Half of it is the heat sensor. Prices were on Indian shops' pages or in search results in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
 
 | Part | About ₹ |
 |---|---|
@@ -85,9 +85,21 @@ About **₹4,750** before delivery. Half of it is the heat sensor. Prices were o
 | LiPo cell 103450, 3.7 V 1800 mAh, with protection board ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 339 |
 | TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)) | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
-| M2.5 × 8 mm screws: 3 pan head, 4 countersunk. Two 4 × 12 mm self-tapping screws and two wall screws | 50 (est.) |
-| About 110 g of PETG or ASA filament | 125 (est.) |
+| Screws: see the list below | 70 (est.) |
+| About 140 g of PETG or ASA filament | 155 (est.) |
 | Wire, heat-shrink tube, foam and mounting tape, epoxy | 130 (est.) |
+
+**Screws**
+
+| Screw | Number | For |
+|---|---|---|
+| M2.5 × 8 mm, pan head | 3 | The pack's cover |
+| M2.5 × 8 mm, countersunk | 4 | The lid |
+| M3 × 16 mm, pan head | 1 | The turning bar |
+| 4 × 12 mm self-tapping, pan head at most 3 mm high | 2 | Case to mount, behind the pack |
+| 3.5 × 12 mm self-tapping, countersunk | 2 | Case to mount, in the upper corners |
+| 4 mm countersunk wall screws, with plugs that suit your wall | 4 | Mount to wall |
+| M2 × 5 mm, no longer | 3 | Only for the [circuit board](#circuit-board) |
 
 Adafruit's AMG8833 board also fits and costs about ₹4,200. Grove's board is too long for this case. Why not a cheap single-spot sensor such as the GY-906? It averages everything in a wide cone, and at a safe distance a pot nearly disappears in that.
 
@@ -98,12 +110,35 @@ Adafruit's AMG8833 board also fits and costs about ₹4,200. Grove's board is to
 
 Use ASA or PETG with 4 walls and 0.2 mm layers. Nothing needs supports, and the files already lie the right way up. **Do not use PLA**: it softens at a lower temperature.
 
-| File in [`hardware/stl`](hardware/stl) | Copies |
-|---|---|
-| `case.stl`, `lid.stl`, `tilted_mount.stl` | 1 each |
-| `pack_shell.stl`, `pack_cover.stl` | 1 each, and 1 more of each for a spare pack |
+| File in [`hardware/stl`](hardware/stl) | Copies | Infill |
+|---|---|---|
+| `case.stl` | 1 | 25 % |
+| `lid.stl` | 1 | 30 % |
+| `tilted_mount.stl`, **with 6 walls** | 1 | 50 % |
+| `pack_lock.stl`, the turning bar | 1 | 60 % |
+| `pack_shell.stl` | 1, or 2 with a spare pack | 30 % |
+| `pack_cover.stl` | 1, or 2 with a spare pack | 60 % |
+
+**Do not mix these with parts printed from files before 25 December 2026, 23:00 India time.** Those had a weaker catch, no bar and a narrower mount.
 
 [`stove_reminder_plate.3mf`](hardware/stove_reminder_plate.3mf) holds them all together, and [`stove_reminder.step`](hardware/stove_reminder.step) is for changing them in a CAD program. The mount tilts by 20°. `tilt` in [`tilt.part.txt`](hardware/source/tilt.part.txt) changes that.
+
+### Will it hold?
+
+We simulated the printed parts in PETG. The last column says how many times the load they would carry. We aimed for at least 2.
+
+| Load | Weakest part | Times |
+|---|---|---|
+| Pack pulled with 2 kg, bar closed | case at the bar | 3.3 |
+| Pack pulled with 2 kg, bar open | pack's catch | 2.3 |
+| Unit pulled away from the wall with 5 kg | case | 2.9 |
+| Unit pulled down with 5 kg | case | 3.0 |
+| Mount pulled sideways with 5 kg | mount | 4.7 |
+| Its own weight, taken as 0.5 kg, for ten years | case | 6.7 |
+
+The short pulls are at 50 °C and the ten years at 40 °C, except that the pack's own catch and tabs were done for the shared battery pack at 40 °C.
+
+These are estimates and not a test. They leave out the wall, its plugs, the screws and a fall, and a poor print can be less than half as strong. Pull at it with about 2 kg on the table before you hang it up.
 
 ## Wiring
 
@@ -130,6 +165,40 @@ Also as a [PDF to print](docs/wiring_diagram.pdf).
 
 The button and the buzzer share D0, because the radio board leaves only three pins free. So the buzzer sounds for as long as you hold the button. **A buzzer board that sounds while its signal is HIGH does not work here.** The radio board uses D1 to D5 and D8 to D10, so leave those free.
 
+## Circuit board
+
+![The circuit board from above and below](docs/images/pcb.png)
+
+![The circuit board with the two radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The pictures of the radio boards are simplified.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**Files**, in [`hardware/pcb`](hardware/pcb): the [schematic](hardware/pcb/fabrication/stove_reminder_schematic.pdf), the [assembly drawing](hardware/pcb/fabrication/stove_reminder_assembly_drawing.pdf), the [parts list](hardware/pcb/fabrication/stove_reminder_parts_list.csv), and the KiCad 9 project.
+
+**To order it,** send [`stove_reminder_gerbers.zip`](hardware/pcb/fabrication/stove_reminder_gerbers.zip) to a board maker: 2 layers, 1.6 mm thick, lead-free finish. Measure these on your own parts first, because we could not confirm them: the socket height under the LoRa board (8.5 mm), the buzzer's pin spacing (7.6 mm), and the pin order of the SS8550 transistor.
+
+**What it adds:** its own buzzer, so you need no buzzer board, and protection against a battery connected the wrong way round. D0 is not joined to the LoRa board here, so **no pin has to be cut**.
+
+| Plug | Type | For |
+|---|---|---|
+| J1 BATTERY | JST PH, 2 pins | The pack's contacts in the case. + and − are printed beside it |
+| J2 HEAT SENSOR | JST XH, 4 pins | 3V, G (GND), CL (SCL), DA (SDA) |
+| J3 BUTTON | JST XH, 2 pins | The push button, either way round |
+
+Ready-made battery leads often have + and − swapped. Compare the colours with the print and check with a meter.
+
+1. Solder the small parts, then the plugs and the buzzer, with its + where the board says so.
+2. Solder short wires from the XIAO's BAT pads to the + and − holes under it, and then the XIAO.
+3. Solder the LoRa board's two pin headers and put it on **face down**, with its button at the end marked BUTTON. Fit the antenna.
+4. Cut all pins under the board to 2 mm. The case leaves 2.5 mm there.
+5. With nothing connected, check with a meter that these are not joined: BAT+ and GND, 3V3 and GND, 5V and GND.
+6. **Load the program now, over USB and without the battery.** The USB socket can't be reached in the case.
+7. Unplug USB, check the battery plug's + and −, and only then connect the battery.
+8. After the case is on its mount, fasten the board to the three posts with M2 × 5 mm screws. Longer ones would go through the floor.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -153,12 +222,13 @@ First load the firmware and try everything on the table.
 1. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 2. Solder wires straight to the heat sensor's board, without its header pins. Press the chip into the frame inside the lid, so that its lens looks out of the window. Hold the board with two small dots of glue at its corners. **Don't touch the lens, and keep glue off it.**
 3. Fix the button in its hole, with its nut inside.
-4. Stick the buzzer board and the radio to the floor of the case, with the antenna flat along the outer wall. Insulate every joint. Screw on the lid.
+4. Lay out the buzzer board and the radio on the floor of the case, with the antenna flat along the outer wall. Insulate every joint. Don't stick them down yet: the screws of step 8 come first. The buzzer board then goes on foam tape about 2.5 mm thick, level with the posts. If you use the [circuit board](#circuit-board), it takes the place of both.
 5. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself. No screw or wire end may touch the cell.
 6. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
-7. Screw the mount to the wall through its two holes. The thick end goes up to look down, or to one side to look sideways. Tape alone can let go in a warm kitchen.
-8. Put the case on the mount and fasten it with the two 4 × 12 mm screws through the floor behind the pack. Their heads must be under 5 mm high.
-9. Put the pack's two tabs into the slots, and press the other end down until it clicks.
+7. Screw the mount to the wall through **all four** holes. The thick end goes up to look down, or to one side to look sideways. Tape alone can let go in a warm kitchen.
+8. Put the case on the mount and fasten it with four screws: the two 4 × 12 mm ones through the floor behind the pack, and the two countersunk ones in the upper corners. Drive them in fully, so that the pack and the electronics don't touch their heads. Then fix the electronics in place.
+9. Screw on the lid. Then screw the bar onto it with the M3 × 16 mm screw, just tight enough that it turns by hand but not by itself.
+10. Turn the bar toward the flame sign. Put the pack's two tabs into the slots, and press the other end down until it clicks. **Turn the bar back over the pack.**
 
 ## Check it
 
@@ -244,9 +314,9 @@ Sums like these tend to be hopeful, and a light or a voltage regulator on the se
 
 To charge:
 
-1. Press the button at the pack's end toward the pack, and lift that end out. The unit stays on the wall, **and does not remind you meanwhile**. A second pack makes this short.
+1. Turn the bar toward the flame sign. Press the button at the pack's end toward the pack, and lift that end out. The unit stays on the wall, **and does not remind you meanwhile**. A second pack makes this short.
 2. Plug a standard USB cable and charger into the pack, **away from the stove**. It takes two to three hours.
-3. Tabs in first, then press the other end down until it clicks.
+3. Tabs in first, then press the other end down until it clicks. **Turn the bar back over the pack.**
 
 > [!WARNING]
 > - Do not charge the pack while it is in the unit by the stove: 45 °C is the usual limit for charging. Charge it where you can see it, on a hard surface, at room temperature, and never beside a gas cylinder.
@@ -268,7 +338,7 @@ Grease on the lens makes the stove look cooler. Once a month, wipe the lens gent
 It is meant as a starting point that a company can take further.
 
 - **Test first:** how well it sees different stoves, pots and burners from 1 to 2 m, also on induction; missed and needless reminders over weeks in real kitchens; the unit's own temperature on a hot day; whether two seconds of warm-up are enough, since the sensor's maker gives 15 seconds for a steady output; the effect of grease; the beeper's loudness; the real current.
-- **Improve:** one circuit board with a switch for the sensor's power, which could nearly double the battery's life. A cell or a chemistry that stands more heat, and a cut-off that disconnects it. A window that lets heat radiation through and can be wiped. A louder beeper. Finding each burner by itself. A presence sensor, so that it need not beep while somebody cooks.
+- **Improve:** a single circuit board with its own certified radio module in place of the two bought boards, and with a switch for the sensor's power, which could nearly double the battery's life. A cell or a chemistry that stands more heat, and a cut-off that disconnects it. A window that lets heat radiation through and can be wiped. A louder beeper. Finding each burner by itself. A presence sensor, so that it need not beep while somebody cooks.
 - **Case:** an injection-moulded, flame-retardant plastic such as UL 94 V-0.
 - **Look into, for India:** WPC equipment type approval for the radio, BIS registration for the cell (IS 16046 Part 2), and the rules for battery and electronic waste. Elsewhere, for example CE with the Radio Equipment Directive, or FCC. For devices that prevent fires on electric hobs, Europe has EN 50615, which shows what is expected of a real safety product. Rules change, so ask a test laboratory for the current list.
 
@@ -278,7 +348,7 @@ It is meant as a starting point that a company can take further.
 |---|---|
 | [`firmware/stove_reminder`](firmware/stove_reminder) | The program. `stove_reminder.ino`, `stove_watch.h` and `heat_sensor.h` are about the stove. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model and its load tests in `source`. The circuit board is in [`pcb`](hardware/pcb) |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
