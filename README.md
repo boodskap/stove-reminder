@@ -32,6 +32,14 @@ flowchart LR
   G --> S
 ```
 
+## How it fits together
+
+![Cutaway of the stove reminder on a tiled kitchen wall, tilted down, with the right half of its front removed to show the heat sensor, radio, buzzer and battery](docs/images/cutaway.png)
+
+![Exploded view of the stove reminder with every part named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified. Screws, wires, the antenna and the magnetic contacts are not shown.
+
 ## Where to put it
 
 ![The unit on a side wall, 1.2 to 2 m from the nearest flame, tilted down toward the stove](docs/images/where_to_put_it.png)

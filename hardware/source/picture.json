@@ -1,0 +1,95 @@
+{
+ "model": "model.json",
+ "out": "docs/images",
+ "looks": {
+  "tilt": "teal",
+  "pack": "blue",
+  "cover": "blue",
+  "cell": "lipo",
+  "radio": "xiao_radio",
+  "charger": "pcb",
+  "buzzer": "black",
+  "sensor": "pcb",
+  "button": "red"
+ },
+ "exploded": {
+  "rows": [
+   [
+    "lid",
+    "pack"
+   ],
+   [
+    "button",
+    "sensor",
+    "cell",
+    "charger"
+   ],
+   [
+    "radio",
+    "buzzer",
+    "cover"
+   ],
+   "case",
+   "tilt"
+  ],
+  "labels": {
+   "lid": [
+    "Lid",
+    "printed"
+   ],
+   "pack": [
+    "Battery pack shell",
+    "printed",
+    "r"
+   ],
+   "button": [
+    "Push button",
+    "PBS-110, 7 mm",
+    "l"
+   ],
+   "sensor": [
+    "Heat sensor",
+    "AMG8833, 8 × 8 spots",
+    "r"
+   ],
+   "cell": [
+    "LiPo cell",
+    "103450, 1800 mAh",
+    "r"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C",
+    "l"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262 radio"
+   ],
+   "buzzer": [
+    "Buzzer board",
+    "sounds on LOW",
+    "l"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed"
+   ],
+   "case": [
+    "Case",
+    "printed"
+   ],
+   "tilt": [
+    "Tilted mount",
+    "printed"
+   ]
+  },
+  "shift": {
+   "cover": [
+    0,
+    -12,
+    0
+   ]
+  }
+ }
+}

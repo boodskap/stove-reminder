@@ -1,0 +1,219 @@
+{
+ "note": "model_on_wall.json is model.json with every body turned 110 degrees about the x axis: 90 to stand it up and 20 for the mount's tilt, so that the wall is upright.",
+ "model": "model_on_wall.json",
+ "out": "docs/images",
+ "looks": {
+  "tilt": "teal",
+  "pack": "blue",
+  "cover": "blue",
+  "cell": "lipo",
+  "radio": "xiao_radio",
+  "charger": "pcb",
+  "buzzer": "black",
+  "sensor": "pcb",
+  "button": "red"
+ },
+ "cutaway": {
+  "cut": [
+   "lid",
+   "pack"
+  ],
+  "plane": {
+   "axis": "x",
+   "at": -9,
+   "remove": "+"
+  },
+  "view": [
+   0.55,
+   -1,
+   0.25
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     156,
+     10,
+     130
+    ],
+    "at": [
+     4,
+     21,
+     36
+    ],
+    "look": "wall"
+   },
+   {
+    "name": "tile_1",
+    "box": [
+     50,
+     4,
+     41.5
+    ],
+    "at": [
+     -48,
+     16,
+     -7.5
+    ],
+    "look": "cream",
+    "round": 1
+   },
+   {
+    "name": "tile_2",
+    "box": [
+     50,
+     4,
+     41.5
+    ],
+    "at": [
+     -48,
+     16,
+     36.0
+    ],
+    "look": "cream",
+    "round": 1
+   },
+   {
+    "name": "tile_3",
+    "box": [
+     50,
+     4,
+     41.5
+    ],
+    "at": [
+     -48,
+     16,
+     79.5
+    ],
+    "look": "cream",
+    "round": 1
+   },
+   {
+    "name": "tile_4",
+    "box": [
+     50,
+     4,
+     41.5
+    ],
+    "at": [
+     4,
+     16,
+     -7.5
+    ],
+    "look": "cream",
+    "round": 1
+   },
+   {
+    "name": "tile_5",
+    "box": [
+     50,
+     4,
+     41.5
+    ],
+    "at": [
+     4,
+     16,
+     36.0
+    ],
+    "look": "cream",
+    "round": 1
+   },
+   {
+    "name": "tile_6",
+    "box": [
+     50,
+     4,
+     41.5
+    ],
+    "at": [
+     4,
+     16,
+     79.5
+    ],
+    "look": "cream",
+    "round": 1
+   },
+   {
+    "name": "tile_7",
+    "box": [
+     50,
+     4,
+     41.5
+    ],
+    "at": [
+     56,
+     16,
+     -7.5
+    ],
+    "look": "cream",
+    "round": 1
+   },
+   {
+    "name": "tile_8",
+    "box": [
+     50,
+     4,
+     41.5
+    ],
+    "at": [
+     56,
+     16,
+     36.0
+    ],
+    "look": "cream",
+    "round": 1
+   },
+   {
+    "name": "tile_9",
+    "box": [
+     50,
+     4,
+     41.5
+    ],
+    "at": [
+     56,
+     16,
+     79.5
+    ],
+    "look": "cream",
+    "round": 1
+   }
+  ],
+  "labels": {
+   "tilt": [
+    "Tilted mount",
+    "aims it down at the stove"
+   ],
+   "sensor": [
+    "Heat sensor",
+    "sees 64 spots of heat"
+   ],
+   "button": [
+    "Button",
+    "hold it: \"I am here\""
+   ],
+   "cell": [
+    "LiPo battery",
+    "inside the pack",
+    "r"
+   ],
+   "pack": [
+    "Battery pack",
+    "snaps out to charge"
+   ],
+   "buzzer": [
+    "Buzzer",
+    "beeps to remind you"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "tells the receiver"
+   ],
+   "tile_8": [
+    "Side wall or cupboard",
+    "1.2 to 2 m from the flame",
+    "r"
+   ]
+  }
+ }
+}
