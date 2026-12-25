@@ -120,7 +120,15 @@ Also as a [PDF to print](docs/wiring_diagram.pdf).
 | Buzzer board I/O | D0 |
 | Push button | Between D0 and GND |
 
-The button and the buzzer share D0, because the radio board leaves only three pins free. So the buzzer sounds for as long as you hold the button. **A buzzer board that sounds while its signal is HIGH does not work here.** The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
+**Before you join the two boards, cut the XIAO's D0 pin.** By Seeed's drawings, the radio board has its own 10 kΩ resistor and a small button on D0. That button would act like yours.
+
+1. Solder the battery lead to the BAT pads under the XIAO, because the radio board covers them later.
+2. With the USB socket at the top, D0 is the first pin on the left. Cut it flush with its black strip, so that it can't enter the radio board. If the strip isn't soldered yet, pull that one pin out of it instead.
+3. Join the boards, and solder a wire to D0 on the XIAO itself.
+4. Check with a meter between D0 and 3V3, with no battery, no USB and nothing else on D0 yet. If it shows about 10 kΩ, the pin still touches the radio board.
+5. Now connect the buzzer board and the button to that wire, and then the rest.
+
+The button and the buzzer share D0, because the radio board leaves only three pins free. So the buzzer sounds for as long as you hold the button. **A buzzer board that sounds while its signal is HIGH does not work here.** The radio board uses D1 to D5 and D8 to D10, so leave those free.
 
 ## Loading the firmware
 
