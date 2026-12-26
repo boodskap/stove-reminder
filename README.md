@@ -16,7 +16,11 @@ The case is 86 × 81 × 24 mm, and a turning bar on its front holds the battery 
 > **It only reminds. It cannot turn the stove off.** This is an uncertified proof of concept, and it must not replace a smoke alarm, a gas alarm or somebody watching the stove.
 > - **It cannot smell gas.** If the flame goes out while gas still flows, the stove looks cold to it, and it stays silent.
 > - Don't rely on it for a person who may forget the stove because of illness. Ask about an approved device that shuts the gas or power off.
-> - Nothing has been printed, wired or tried on a real stove yet. The program compiles for the board and its logic is tested on a computer. Have someone qualified check the design and the wiring before you use it.
+
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes.
+>
+> **This product works with mains power or safety. Have a qualified person check it before use, and don't rely on it as your only protection.**
 
 ## What it does
 
