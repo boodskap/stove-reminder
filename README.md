@@ -180,6 +180,8 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/stove_reminder_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 **Files**, in [`hardware/pcb`](hardware/pcb): the [schematic](hardware/pcb/fabrication/stove_reminder_schematic.pdf), the [assembly drawing](hardware/pcb/fabrication/stove_reminder_assembly_drawing.pdf), the [parts list](hardware/pcb/fabrication/stove_reminder_parts_list.csv), and the KiCad 9 project.
 
 **To order it,** send [`stove_reminder_gerbers.zip`](hardware/pcb/fabrication/stove_reminder_gerbers.zip) to a board maker: 2 layers, 1.6 mm thick, lead-free finish. Measure these on your own parts first, because we could not confirm them: the socket height under the LoRa board (8.5 mm), the buzzer's pin spacing (7.6 mm), and the pin order of the SS8550 transistor.
