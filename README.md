@@ -8,6 +8,10 @@ A small battery box that looks at your stove from a distance and beeps when the 
 
 The case is 86 × 81 × 24 mm, and a turning bar on its front holds the battery pack in. The mount behind it is 82 × 81 mm and up to 38 mm deep.
 
+![The circuit board from above and below](docs/images/pcb.png)
+
+![The circuit board with the two radio boards on it](docs/images/pcb_assembled.png)
+
 > [!WARNING]
 > **It only reminds. It cannot turn the stove off.** This is an uncertified proof of concept, and it must not replace a smoke alarm, a gas alarm or somebody watching the stove.
 > - **It cannot smell gas.** If the flame goes out while gas still flows, the stove looks cold to it, and it stays silent.
@@ -169,9 +173,7 @@ The button and the buzzer share D0, because the radio board leaves only three pi
 
 ## Circuit board
 
-![The circuit board from above and below](docs/images/pcb.png)
-
-![The circuit board with the two radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#stove-reminder).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The pictures of the radio boards are simplified.
 
